@@ -2,115 +2,77 @@
 ## Mapping Food Insecurity in Pakistan
 
 **Registration Number:** 085  
-**Focus District:** Matiari  
-**Province:** Sindh  
-**Semester:** Fall 2026
+**Focus District:** Matiari, Sindh
 
 ## Introduction
 
-In this assignment, I used Python to study food insecurity in different districts of Pakistan. I used household survey data and district boundaries to calculate food insecurity shares and create maps.
+The purpose of this assignment is to study food insecurity in Pakistan using household survey data. The analysis calculates food insecurity at district and provincial levels and presents the results through maps and charts. Matiari district was selected as the focus district.
 
-My focus district is Matiari, selected using my registration number.
+## Question 1: District-Level Food Insecurity
 
-## Question 1: Mapping Food Insecurity
+The focus district was selected using the given registration number formula:
 
-### 1. Selecting the Focus District
+`k = ((85 - 1) % 126) + 1 = 85`
 
-I selected my focus district using the given formula:
+According to the district codes file, district number 85 is Matiari, Sindh, with district code 316.
 
-`k = ((N - 1) % 126) + 1`
+The household dataset contains 19,556 observations and 109 columns. The district codes file contains 126 districts, while the geographical map contains 133 map units.
 
-For registration number 085:
+For the analysis, observations with missing FIES scores were removed. A household was classified as food insecure when its FIES raw score was 4 or higher.
 
-`k = 85`
+The food insecurity share was calculated using household weights:
 
-My selected district is **Matiari**, with district code **316**, in Sindh.
+`Food Insecurity Share = (Weighted Food Insecure Households / Total Valid Household Weights) × 100`
 
-### 2. Data Preparation
+The results were joined with the district map. Food insecurity estimates were matched for 126 districts, while 7 map units had no matching data.
 
-I loaded three datasets:
+**Matiari Results:**
+- District: Matiari
+- Province: Sindh
+- District Code: 316
+- Food Insecurity Share: 20.36%
+- Valid Households: 75
+- Total Households in File: 80
 
-- Household survey data
-- District code data
-- Pakistan district boundary map
+Figure 1 shows the food insecurity share across districts in Pakistan, with Matiari highlighted.
 
-The household dataset contained 19,556 rows and 109 columns. The district code dataset contained 126 districts, while the map dataset contained 133 map units.
+## Question 2: Quantile and Fisher-Jenks Classification
 
-### 3. Calculating Food Insecurity
+Two classification methods were used to compare food insecurity across districts:
 
-I used the FIES score to identify food-insecure households. A household was considered food insecure if its FIES score was 4 or more.
+**1. Quantile Classification**
 
-I excluded missing FIES values and used household weights to calculate the food insecurity percentage.
+Quantile divides districts into five groups with nearly equal numbers of districts. It makes it easier to compare the relative position of districts.
 
-The calculation was completed for all **126 districts**.
+**2. Fisher-Jenks Classification**
 
-### 4. Joining Data with the Map
+Fisher-Jenks groups districts according to their natural differences. It tries to keep similar values in the same class and separate values that are different.
 
-I joined the calculated district results with the Pakistan district map using `dist_code`.
+The calculated class break values were:
 
-The results were:
+**Quantile Breaks:**
+- 6.37%
+- 9.72%
+- 14.33%
+- 21.06%
+- 58.78%
 
-- Total map units: 133
-- Matched districts: 126
-- Unmatched map units: 7
+**Fisher-Jenks Breaks:**
+- 7.49%
+- 14.80%
+- 23.03%
+- 31.97%
+- 58.78%
 
-### 5. Focus District Results
+There were 7 districts with fewer than 50 households in the file.
 
-My focus district is Matiari.
+Fisher-Jenks is useful because it shows natural differences between districts more clearly. Quantile is useful for comparing the relative position of districts, but it may place districts with quite different values in the same group.
 
-| Detail | Result |
-|---|---:|
-| District | Matiari |
-| Province | Sindh |
-| District Code | 316 |
-| Food Insecurity Share | 20.36% |
-| Valid Households | 75 |
+Figure 4 presents both classification maps for comparison.
 
-**Figure 1: Food Insecurity Share by District in Pakistan**
+## Question 3: Provincial Food Insecurity
 
-## Question 2: Two Classifications, Two Stories
-
-### 1. Quantile Classification
-
-I used Quantile classification with five classes. It divides districts into groups with nearly equal numbers of districts.
-
-The class break values were:
-
-1. 6.37%
-2. 9.72%
-3. 14.33%
-4. 21.06%
-5. 58.78%
-
-### 2. Fisher-Jenks Classification
-
-I also used Fisher-Jenks classification with five classes. It groups districts according to their natural differences in food insecurity values.
-
-The class break values were:
-
-1. 7.49%
-2. 14.80%
-3. 23.03%
-4. 31.97%
-5. 58.78%
-
-### 3. Comparing Both Maps
-
-The two maps look different because both classification methods use different class boundaries. Quantile creates groups with nearly equal numbers of districts, while Fisher-Jenks focuses on natural differences in the data.
-
-I would prefer the Fisher-Jenks map because it shows the natural patterns of food insecurity more clearly.
-
-**Figure 4: Quantile and Fisher-Jenks Classification Maps**
-
-### 4. Small Sample Districts
-
-I identified **7 districts** with fewer than 50 households. These districts should be interpreted carefully because their estimates are based on smaller samples.
-
-## Question 3: Province Against District
-
-### 1. Provincial Food Insecurity Shares
-
-I calculated the weighted food insecurity share for each province.
+Food insecurity was also calculated at the provincial level using household weights. The results were:
 
 | Province Code | Food Insecurity Share |
 |---|---:|
@@ -119,29 +81,54 @@ I calculated the weighted food insecurity share for each province.
 | 3 | 13.85% |
 | 4 | 20.89% |
 
-**Figure 5: Food Insecurity Share by Province in Pakistan**
+These estimates are based on weighted household data.
 
-### 2. Matiari Compared with Sindh
+The provincial map presents the distribution of food insecurity across the provinces.
 
-I compared the food insecurity share of Matiari with the provincial estimate for Sindh.
+For the comparison with Matiari, the weighted food insecurity share for Sindh was 13.85%, while Matiari's share was 20.36%.
 
-| Area | Food Insecurity Share |
-|---|---:|
-| Matiari District | 20.36% |
-| Sindh Province | 13.85% |
-| Difference | 6.51 percentage points |
+The difference was:
 
-Matiari has a higher food insecurity share than the overall Sindh provincial estimate. The difference is 6.51 percentage points.
+`20.36 - 13.85 = 6.51 percentage points`
 
-**Figure 6: Matiari vs Sindh Comparison**
+This shows that food insecurity in Matiari was 6.51 percentage points higher than the weighted Sindh provincial estimate.
+
+Figure 5 shows provincial food insecurity, and Figure 6 compares Matiari with Sindh.
+
+## Question 4: Focus District – Matiari
+
+Matiari has a food insecurity share of **20.36%**, calculated from 75 valid households out of 80 households in the file.
+
+- Quantile Classification: Class 4
+- Fisher-Jenks Classification: Class 3
+- Total Households in File: 80
+- Valid Households Used: 75
+
+The estimate provides information about food insecurity in Matiari. However, the number of valid households is relatively small, so the result should be interpreted with some caution.
+
+## Question 5: Critique and Redesign
+
+The original quantile map has some limitations. It divides districts into groups with nearly equal numbers, even when the differences in food insecurity values are not equal. It also hides the exact percentage of each district. In addition, districts with different sample sizes may appear equally reliable.
+
+To improve the presentation, a redesigned horizontal bar chart was created. It shows district food insecurity percentages in sorted order and highlights Matiari in a different colour. It also displays the household count for each district.
+
+This chart makes it easier to compare exact values and identify districts with smaller samples. However, it does not show the geographical location of districts. Therefore, the original map is still useful for understanding the spatial distribution of food insecurity.
+
+Figure 7 presents the redesigned district comparison chart.
 
 ## Additional Figures
 
-**Figure 2: Average Food Insecurity Share by Province**
-
-**Figure 3: Matiari vs Sindh Average Comparison**
+- **Figure 1:** Food Insecurity Map by District in Pakistan
+- **Figure 2:** Province Comparison of Average District Food Insecurity
+- **Figure 3:** Matiari Compared with Sindh District Average
+- **Figure 4:** Quantile and Fisher-Jenks Classification Maps
+- **Figure 5:** Provincial Food Insecurity Map
+- **Figure 6:** Matiari Compared with Sindh Provincial Estimate
+- **Figure 7:** Redesigned District Comparison Chart
 
 ## Tools and Libraries Used
+
+The following tools and libraries were used:
 
 - Python
 - Google Colab
@@ -149,10 +136,10 @@ Matiari has a higher food insecurity share than the overall Sindh provincial est
 - GeoPandas
 - Matplotlib
 - NumPy
-- Mapclassify
+- Requests
 
 ## Conclusion
 
-In this assignment, I learned how to calculate food insecurity shares using household survey data and create district and provincial maps. I also compared Quantile and Fisher-Jenks classification methods.
+This assignment examined food insecurity in Pakistan at district and provincial levels. The results show that Matiari has a food insecurity share of 20.36%, which is higher than the weighted Sindh provincial estimate of 13.85%.
 
-My focus district, Matiari, has a food insecurity share of 20.36%, which is higher than the Sindh provincial estimate of 13.85%. This assignment helped me understand how data visualization can show differences between districts and provinces.
+The maps and charts helped compare districts and provinces. Different classification methods also showed how the presentation of geographical data can affect interpretation. Overall, the analysis provides a better understanding of food insecurity patterns in Pakistan.
